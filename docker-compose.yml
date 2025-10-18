@@ -1,0 +1,10 @@
+services:
+  euro_calculator_bg:
+    build: .
+    image: euro_calculator_bg:latest
+    container_name: euro_calculator_bg
+    environment:
+      EURO_RATE: "${EURO_RATE:-1.95583}"
+    ports:
+      - "8080:8080"
+    restart: unless-stopped

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>EuroCalculatorBG</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <meta name="euro-rate" content="{{ euro_rate }}">
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <h1>EuroCalculatorBG</h1>
+      <div class="rate">Курс: <span id="rate"></span> BGN → 1 EUR</div>
+    </header>
+
+    <section class="grid">
+      <div class="field">
+        <label for="total_eur">Обща сума (EUR)</label>
+        <input id="total_eur" inputmode="decimal" placeholder="0.00" />
+      </div>
+
+      <div class="field">
+        <label for="total_bgn">Обща сума (BGN)</label>
+        <input id="total_bgn" inputmode="decimal" placeholder="0.00" />
+      </div>
+
+      <div class="field">
+        <label for="pay_eur">Платено (EUR)</label>
+        <input id="pay_eur" inputmode="decimal" placeholder="0.00" />
+      </div>
+
+      <div class="field">
+        <label for="pay_bgn">Платено (BGN)</label>
+        <input id="pay_bgn" inputmode="decimal" placeholder="0.00" />
+      </div>
+    </section>
+
+    <section class="actions">
+      <button id="btn_calc">Изчисли</button>
+      <button id="btn_exact">Точно</button>
+      <button id="btn_clear" class="secondary">Изчисти</button>
+    </section>
+
+    <section class="result" id="result">
+      <div class="row">
+        <div class="label">Ресто за връщане:</div>
+        <div class="value"><span id="change_eur">€0.00</span> <small>(<span id="change_bgn">0.00 лв</span>)</small></div>
+      </div>
+      <div class="row muted" id="status_row"></div>
+    </section>
+
+    <section class="numpad" aria-label="Цифрова клавиатура">
+      <div class="keys">
+        <button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button>
+        <button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button>
+        <button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button>
+        <button data-key="0" class="wide">0</button><button data-key=".">,</button>
+        <button data-key="back" class="danger">←</button>
+      </div>
+    </section>
+
+    <footer>
+      <small>Tip: попълни която и да е от сумите в EUR или BGN — калкулаторът ще сметне останалото. Резултатът е в EUR.</small>
+    </footer>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
